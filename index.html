@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>منصة نور التعليمية | ابتدائي - إعدادي - ثانوي - بكالوريا - جامعة</title>
+<title>منصة تعليم | ابتدائي - إعدادي - ثانوي - بكالوريا - جامعة</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Tahoma}
 body{background:#0f172a;color:#fff}
 header{background:linear-gradient(135deg,#1e3a8a,#0ea5e9);padding:25px;text-align:center}
-header h1{font-size:32px} header p{opacity:.9;margin-top:8px}
+header h1{font-size:34px} header p{opacity:.9;margin-top:8px}
 .search{margin:20px auto;max-width:600px;display:flex;gap:10px;padding:0 15px}
 .search input{flex:1;padding:14px;border-radius:12px;border:none;font-size:16px}
 .search button{padding:14px 20px;border:none;border-radius:12px;background:#f59e0b;font-weight:bold;cursor:pointer}
@@ -31,7 +31,7 @@ footer b{color:#f59e0b;font-size:17px}
 </style>
 </head>
 <body>
-<header><h1>📚 منصة نور التعليمية</h1><p>ابتدائي • إعدادي • ثانوي • بكالوريا جديد • ثانوية قديمة • جامعة</p></header>
+<header><h1>📚 منصة تعليم</h1><p>ابتدائي • إعدادي • ثانوي • بكالوريا جديد • ثانوية قديمة • جامعة</p></header>
 <div class="search"><input id="search" placeholder="دور على درس... مثلا: رياضيات، فيزياء، أحياء" oninput="filter()"><button onclick="filter()">بحث 🔍</button></div>
 <div class="tabs">
 <button class="tab active" onclick="show('all',this)">الكل 🌟</button>
@@ -45,7 +45,7 @@ footer b{color:#f59e0b;font-size:17px}
 <div class="grid" id="grid"></div>
 <div id="lessonView"></div>
 <footer>
-  منصة نور - اتعلم في أي وقت ومن أي مكان ❤️<br><br>
+  منصة تعليم - اتعلم في أي وقت ومن أي مكان ❤️<br><br>
   <b>تطوير: Galal Ashraf © 2026</b><br>
   <span style="font-size:13px">كل الحقوق محفوظة | Made with ❤️ in Egypt</span>
 </footer>
@@ -66,12 +66,12 @@ const data=[
 {cat:'secondary',title:'الأول الثانوي',desc:'عربي - رياضيات - فيزياء - كيمياء - أحياء - تاريخ - جغرافيا',tag:'ثانوي',cls:'gen',lessons:['الفيزياء: الحركة','الكيمياء: الذرة','الأحياء: الخلية','الرياضيات']},
 {cat:'secondary',title:'الثاني الثانوي - علمي',desc:'فيزياء - كيمياء - أحياء - رياضيات',tag:'علمي',cls:'science',lessons:['التفاضل','الوراثة','الكيمياء العضوية']},
 {cat:'secondary',title:'الثاني الثانوي - أدبي',desc:'تاريخ - جغرافيا - فلسفة - علم نفس',tag:'أدبي',cls:'lit',lessons:['الثورة الفرنسية','المنطق','علم النفس']},
-// ===== بكالوريا جديد - لوحده =====
+// ===== بكالوريا جديد =====
 {cat:'bac',title:'بكالوريا - الطب وعلوم الحياة',desc:'أحياء متقدم - كيمياء متقدم - عربي - تاريخ - إنجليزي',tag:'بكالوريا جديد',cls:'science',lessons:['الأحياء: المناعة','الأحياء: الهرمونات','الكيمياء المتقدمة']},
 {cat:'bac',title:'بكالوريا - الهندسة وعلوم الحاسب',desc:'رياضيات متقدم - فيزياء متقدم - برمجة وذكاء اصطناعي',tag:'بكالوريا جديد',cls:'science',lessons:['التكامل','الاستاتيكا والديناميكا','الفيزياء المتقدمة','البرمجة']},
 {cat:'bac',title:'بكالوريا - الأعمال',desc:'اقتصاد متقدم - رياضيات - محاسبة - إدارة أعمال',tag:'بكالوريا جديد',cls:'lit',lessons:['الاقتصاد المتقدم','الرياضيات','المحاسبة','إدارة الأعمال']},
 {cat:'bac',title:'بكالوريا - الآداب والفنون',desc:'جغرافيا متقدم - إحصاء - علم نفس - لغة تانية',tag:'بكالوريا جديد',cls:'lit',lessons:['الجغرافيا المتقدمة','الإحصاء','علم النفس','اللغة الثانية']},
-// ===== ثانوية قديمة - لوحده =====
+// ===== ثانوية قديمة =====
 {cat:'old',title:'ثانوية قديمة - علمي علوم',desc:'أحياء - كيمياء - فيزياء - عربي - إنجليزي - جيولوجيا',tag:'نظام قديم',cls:'science',lessons:['الأحياء: الوراثة','الكيمياء العضوية','الفيزياء: الكهرباء','الجيولوجيا']},
 {cat:'old',title:'ثانوية قديمة - علمي رياضة',desc:'رياضيات بحتة - تطبيقية - فيزياء - كيمياء',tag:'نظام قديم',cls:'science',lessons:['التفاضل والتكامل','الجبر والهندسة الفراغية','الاستاتيكا','الديناميكا']},
 {cat:'old',title:'ثانوية قديمة - أدبي',desc:'تاريخ - جغرافيا - فلسفة - علم نفس - عربي - إنجليزي',tag:'نظام قديم',cls:'lit',lessons:['تاريخ مصر الحديث','الجغرافيا السياسية','الفلسفة والمنطق','علم النفس']},
