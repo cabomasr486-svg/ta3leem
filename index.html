@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>منصة نور التعليمية | ابتدائي - إعدادي - ثانوي - بكالوريا - جامعة</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Tahoma}
+body{background:#0f172a;color:#fff}
+header{background:linear-gradient(135deg,#1e3a8a,#0ea5e9);padding:25px;text-align:center}
+header h1{font-size:32px} header p{opacity:.9;margin-top:8px}
+.search{margin:20px auto;max-width:600px;display:flex;gap:10px;padding:0 15px}
+.search input{flex:1;padding:14px;border-radius:12px;border:none;font-size:16px}
+.search button{padding:14px 20px;border:none;border-radius:12px;background:#f59e0b;font-weight:bold;cursor:pointer}
+.tabs{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;padding:10px}
+.tab{padding:12px 22px;border-radius:25px;background:#1e293b;cursor:pointer;border:2px solid transparent;color:#fff}
+.tab.active{background:#0ea5e9;border-color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:15px;padding:20px;max-width:1200px;margin:auto}
+.card{background:#1e293b;border-radius:16px;padding:20px;cursor:pointer;border:1px solid #334155}
+.card:hover{transform:translateY(-4px);border-color:#0ea5e9}
+.card h3{font-size:20px;margin-bottom:8px}
+.card p{color:#cbd5e1;font-size:14px;line-height:1.6}
+.badge{display:inline-block;padding:4px 10px;border-radius:20px;font-size:12px;margin-top:10px}
+.badge.science{background:#059669}.badge.lit{background:#d97706}.badge.uni{background:#7c3aed}.badge.gen{background:#0284c7}
+#lessonView{display:none;max-width:800px;margin:20px auto;padding:20px;background:#1e293b;border-radius:16px}
+.lesson-btn{width:100%;text-align:right;padding:14px;margin:8px 0;background:#0f172a;border:1px solid #334155;color:#fff;border-radius:12px;cursor:pointer}
+.quiz{background:#0f172a;padding:15px;border-radius:12px;margin-top:15px}
+.quiz button{display:block;width:100%;padding:12px;margin:6px 0;border-radius:10px;border:none;cursor:pointer;background:#334155;color:#fff}
+footer{text-align:center;padding:25px;color:#94a3b8;border-top:2px solid #f59e0b;margin-top:20px}
+footer b{color:#f59e0b;font-size:17px}
+</style>
+</head>
+<body>
+<header><h1>📚 منصة نور التعليمية</h1><p>ابتدائي • إعدادي • ثانوي • بكالوريا جديد • ثانوية قديمة • جامعة</p></header>
+<div class="search"><input id="search" placeholder="دور على درس... مثلا: رياضيات، فيزياء، أحياء" oninput="filter()"><button onclick="filter()">بحث 🔍</button></div>
+<div class="tabs">
+<button class="tab active" onclick="show('all',this)">الكل 🌟</button>
+<button class="tab" onclick="show('primary',this)">ابتدائي 🎒</button>
+<button class="tab" onclick="show('prep',this)">إعدادي 📘</button>
+<button class="tab" onclick="show('secondary',this)">ثانوي 🎓</button>
+<button class="tab" onclick="show('bac',this)">بكالوريا جديد 🇪🇬</button>
+<button class="tab" onclick="show('old',this)">ثانوية قديمة 📚</button>
+<button class="tab" onclick="show('uni',this)">جامعة 🏛️</button>
+</div>
+<div class="grid" id="grid"></div>
+<div id="lessonView"></div>
+<footer>
+  منصة نور - اتعلم في أي وقت ومن أي مكان ❤️<br><br>
+  <b>تطوير: Galal Ashraf © 2026</b><br>
+  <span style="font-size:13px">كل الحقوق محفوظة | Made with ❤️ in Egypt</span>
+</footer>
+<script>
+const data=[
+// ===== ابتدائي =====
+{cat:'primary',title:'الأول الابتدائي',desc:'عربي - رياضيات - علوم - إنجليزي - دين - دراسات',tag:'ابتدائي',cls:'gen',lessons:['الحروف العربية','الجمع والطرح','أجزاء النبات','الألوان والأشكال']},
+{cat:'primary',title:'الثاني الابتدائي',desc:'عربي - رياضيات - علوم - إنجليزي',tag:'ابتدائي',cls:'gen',lessons:['المدود','جدول الضرب 2','الماء والهواء','القراءة']},
+{cat:'primary',title:'الثالث الابتدائي',desc:'عربي - رياضيات - علوم - دراسات',tag:'ابتدائي',cls:'gen',lessons:['القراءة','القسمة','التضاريس','الكون']},
+{cat:'primary',title:'الرابع الابتدائي',desc:'عربي - رياضيات - علوم - دراسات - ICT',tag:'ابتدائي',cls:'gen',lessons:['النحو','الكسور','الجهاز الهضمي','الكمبيوتر']},
+{cat:'primary',title:'الخامس الابتدائي',desc:'عربي - رياضيات - علوم - دراسات',tag:'ابتدائي',cls:'gen',lessons:['التعبير','النسبة','الخلايا','الخريطة']},
+{cat:'primary',title:'السادس الابتدائي',desc:'عربي - رياضيات - علوم - دراسات',tag:'ابتدائي',cls:'gen',lessons:['النحو الكامل','المساحة والحجم','الطاقة','التاريخ']},
+// ===== إعدادي =====
+{cat:'prep',title:'الأول الإعدادي',desc:'عربي - رياضيات - علوم - إنجليزي - دراسات - دين',tag:'إعدادي',cls:'gen',lessons:['النحو','الجبر','الكيمياء','الجغرافيا']},
+{cat:'prep',title:'الثاني الإعدادي',desc:'عربي - رياضيات - علوم - إنجليزي - دراسات',tag:'إعدادي',cls:'gen',lessons:['البلاغة','الهندسة','الفيزياء','التاريخ']},
+{cat:'prep',title:'الثالث الإعدادي',desc:'عربي - رياضيات - علوم - دراسات - إنجليزي - دين',tag:'إعدادي',cls:'gen',lessons:['مراجعة شاملة','الدوال','الكهرباء','الوراثة']},
+// ===== ثانوي =====
+{cat:'secondary',title:'الأول الثانوي',desc:'عربي - رياضيات - فيزياء - كيمياء - أحياء - تاريخ - جغرافيا',tag:'ثانوي',cls:'gen',lessons:['الفيزياء: الحركة','الكيمياء: الذرة','الأحياء: الخلية','الرياضيات']},
+{cat:'secondary',title:'الثاني الثانوي - علمي',desc:'فيزياء - كيمياء - أحياء - رياضيات',tag:'علمي',cls:'science',lessons:['التفاضل','الوراثة','الكيمياء العضوية']},
+{cat:'secondary',title:'الثاني الثانوي - أدبي',desc:'تاريخ - جغرافيا - فلسفة - علم نفس',tag:'أدبي',cls:'lit',lessons:['الثورة الفرنسية','المنطق','علم النفس']},
+// ===== بكالوريا جديد - لوحده =====
+{cat:'bac',title:'بكالوريا - الطب وعلوم الحياة',desc:'أحياء متقدم - كيمياء متقدم - عربي - تاريخ - إنجليزي',tag:'بكالوريا جديد',cls:'science',lessons:['الأحياء: المناعة','الأحياء: الهرمونات','الكيمياء المتقدمة']},
+{cat:'bac',title:'بكالوريا - الهندسة وعلوم الحاسب',desc:'رياضيات متقدم - فيزياء متقدم - برمجة وذكاء اصطناعي',tag:'بكالوريا جديد',cls:'science',lessons:['التكامل','الاستاتيكا والديناميكا','الفيزياء المتقدمة','البرمجة']},
+{cat:'bac',title:'بكالوريا - الأعمال',desc:'اقتصاد متقدم - رياضيات - محاسبة - إدارة أعمال',tag:'بكالوريا جديد',cls:'lit',lessons:['الاقتصاد المتقدم','الرياضيات','المحاسبة','إدارة الأعمال']},
+{cat:'bac',title:'بكالوريا - الآداب والفنون',desc:'جغرافيا متقدم - إحصاء - علم نفس - لغة تانية',tag:'بكالوريا جديد',cls:'lit',lessons:['الجغرافيا المتقدمة','الإحصاء','علم النفس','اللغة الثانية']},
+// ===== ثانوية قديمة - لوحده =====
+{cat:'old',title:'ثانوية قديمة - علمي علوم',desc:'أحياء - كيمياء - فيزياء - عربي - إنجليزي - جيولوجيا',tag:'نظام قديم',cls:'science',lessons:['الأحياء: الوراثة','الكيمياء العضوية','الفيزياء: الكهرباء','الجيولوجيا']},
+{cat:'old',title:'ثانوية قديمة - علمي رياضة',desc:'رياضيات بحتة - تطبيقية - فيزياء - كيمياء',tag:'نظام قديم',cls:'science',lessons:['التفاضل والتكامل','الجبر والهندسة الفراغية','الاستاتيكا','الديناميكا']},
+{cat:'old',title:'ثانوية قديمة - أدبي',desc:'تاريخ - جغرافيا - فلسفة - علم نفس - عربي - إنجليزي',tag:'نظام قديم',cls:'lit',lessons:['تاريخ مصر الحديث','الجغرافيا السياسية','الفلسفة والمنطق','علم النفس']},
+// ===== جامعة =====
+{cat:'uni',title:'كلية الطب البشري',desc:'تشريح - فسيولوجي - باثولوجي - فارما - جراحة',tag:'جامعة - طبية',cls:'uni',lessons:['التشريح','الفسيولوجي','الأدوية','الجراحة']},
+{cat:'uni',title:'كلية طب الأسنان',desc:'تشريح أسنان - تقويم - جراحة فم',tag:'جامعة - طبية',cls:'uni',lessons:['تشريح الأسنان','التقويم','علاج الجذور']},
+{cat:'uni',title:'كلية الصيدلة',desc:'كيمياء عضوية - فارما - عقاقير - صيدلانيات',tag:'جامعة - طبية',cls:'uni',lessons:['الكيمياء العضوية','الفارما','العقاقير']},
+{cat:'uni',title:'كلية العلاج الطبيعي',desc:'تشريح - علاج حركي - أعصاب',tag:'جامعة - طبية',cls:'uni',lessons:['العلاج الحركي','التشريح','الأعصاب']},
+{cat:'uni',title:'كلية التمريض',desc:'تمريض باطني - جراحي - أطفال',tag:'جامعة - طبية',cls:'uni',lessons:['التمريض الباطني','التمريض الجراحي']},
+{cat:'uni',title:'كلية الطب البيطري',desc:'تشريح حيوان - أمراض - جراحة بيطرية',tag:'جامعة',cls:'uni',lessons:['تشريح الحيوان','أمراض الحيوان']},
+{cat:'uni',title:'كلية الهندسة',desc:'مدني - عمارة - كهرباء - ميكانيكا - حاسبات - اتصالات',tag:'جامعة - هندسية',cls:'uni',lessons:['الاستاتيكا','البرمجة','الدوائر','المساحة']},
+{cat:'uni',title:'كلية الحاسبات والمعلومات',desc:'برمجة - ذكاء اصطناعي - شبكات - أمن سيبراني',tag:'جامعة',cls:'uni',lessons:['Python','HTML & CSS','الذكاء الاصطناعي','الشبكات']},
+{cat:'uni',title:'كلية الذكاء الاصطناعي',desc:'تعلم آلي - تعلم عميق - روبوتات',tag:'جامعة',cls:'uni',lessons:['تعلم الآلة','تعلم عميق','الروبوتات']},
+{cat:'uni',title:'كلية العلوم',desc:'فيزياء - كيمياء - أحياء - رياضيات - جيولوجيا',tag:'جامعة',cls:'uni',lessons:['الكيمياء','الفيزياء','الأحياء','الجيولوجيا']},
+{cat:'uni',title:'كلية الزراعة',desc:'محاصيل - إنتاج حيواني - أغذية',tag:'جامعة',cls:'uni',lessons:['المحاصيل','الإنتاج الحيواني','علوم الأغذية']},
+{cat:'uni',title:'كلية التجارة',desc:'محاسبة - إدارة - اقتصاد - إحصاء - تسويق',tag:'جامعة',cls:'uni',lessons:['المحاسبة المالية','إدارة الأعمال','الاقتصاد','التسويق']},
+{cat:'uni',title:'كلية الحقوق',desc:'قانون مدني - جنائي - دستوري - تجاري',tag:'جامعة',cls:'uni',lessons:['القانون المدني','القانون الجنائي','القانون الدستوري']},
+{cat:'uni',title:'كلية الآداب',desc:'عربي - إنجليزي - تاريخ - جغرافيا - علم نفس - اجتماع',tag:'جامعة',cls:'uni',lessons:['الأدب العربي','التاريخ','الجغرافيا','علم النفس']},
+{cat:'uni',title:'كلية التربية',desc:'تربية عام - أساسي - طفولة - تربية خاصة',tag:'جامعة',cls:'uni',lessons:['علم النفس التربوي','طرق التدريس','التربية الخاصة']},
+{cat:'uni',title:'كلية الألسن',desc:'إنجليزي - فرنساوي - ألماني - إسباني - صيني',tag:'جامعة',cls:'uni',lessons:['الإنجليزي','الفرنساوي','الألماني','الترجمة']},
+{cat:'uni',title:'كلية الإعلام',desc:'صحافة - إذاعة وتلفزيون - علاقات عامة',tag:'جامعة',cls:'uni',lessons:['الصحافة','الإذاعة والتلفزيون','العلاقات العامة']},
+{cat:'uni',title:'كلية الفنون الجميلة / التطبيقية',desc:'عمارة - ديكور - جرافيك - نحت - تصوير',tag:'جامعة',cls:'uni',lessons:['الديكور','الجرافيك','النحت','التصوير']},
+{cat:'uni',title:'كلية السياحة والفنادق',desc:'إرشاد سياحي - إدارة فنادق',tag:'جامعة',cls:'uni',lessons:['الإرشاد السياحي','إدارة الفنادق']},
+{cat:'uni',title:'كلية التربية الرياضية',desc:'تدريب - إدارة رياضية - إصابات',tag:'جامعة',cls:'uni',lessons:['التدريب الرياضي','الإصابات','الإدارة الرياضية']},
+];
+let cur='all';
+function render(){
+ let g=document.getElementById('grid'); g.innerHTML='';
+ let q=(document.getElementById('search').value||'').trim();
+ data.filter(d=>(cur=='all'||d.cat==cur)&&(!q||d.title.includes(q)||d.desc.includes(q))).forEach((d)=>{
+  let div=document.createElement('div'); div.className='card';
+  div.innerHTML=`<h3>${d.title}</h3><p>${d.desc}</p><span class="badge ${d.cls}">${d.tag}</span><br><br><button style="padding:10px 16px;border:none;border-radius:10px;background:#f59e0b;font-weight:bold;cursor:pointer" onclick="openLesson(${data.indexOf(d)})">ادخل للدروس →</button>`;
+  g.appendChild(div);
+ });
+}
+function show(c,el){cur=c;document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));el.classList.add('active');render();window.scrollTo({top:0,behavior:'smooth'});}
+function filter(){render();}
+function openLesson(idx){
+ let d=data[idx]; let lv=document.getElementById('lessonView');
+ lv.style.display='block';
+ lv.innerHTML=`<h2>${d.title}</h2><p>${d.desc}</p><h3 style="margin-top:15px">📖 الدروس:</h3>`+d.lessons.map(l=>`<button class="lesson-btn" onclick="alert('درس: ${l} - هنا هنحط الشرح والفيديو والملخص')">▶️ ${l}</button>`).join('')+`<div class="quiz"><h3>📝 اختبار سريع</h3><p>ما هو ناتج 5 + 3 ؟</p><button onclick="alert('صح! برافو 🎉')">8</button><button onclick="alert('غلط، حاول تاني!')">7</button><button onclick="alert('غلط، حاول تاني!')">9</button></div><button onclick="document.getElementById('lessonView').style.display='none'" style="margin-top:15px;padding:10px 20px;border:none;border-radius:10px;background:#ef4444;color:#fff;cursor:pointer">إغلاق ✕</button>`;
+ lv.scrollIntoView({behavior:'smooth'});
+}
+render();
+</script>
+</body>
+</html>
